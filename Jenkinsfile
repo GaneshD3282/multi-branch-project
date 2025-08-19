@@ -2,28 +2,26 @@ pipeline {
     agent any
 
     stages {
-        stage('Install HTTPD') {
+        stage('build') {
             steps {
                 sh '''
-                    sudo yum update -y
-                    sudo yum install httpd -y
+                    Building the Appilcation....
                 '''
             }
         }
 
-        stage('Start HTTPD Service') {
+        stage('test') {
             steps {
                 sh '''
-                    sudo systemctl start httpd
-                    sudo systemctl enable httpd
+                   testing the application....
                 '''
             }
         }
 
-        stage('Create index.html') {
+        stage('deploy') {
             steps {
                 sh '''
-                    echo "<h1>Welcome to Jenkins HTTPD Server</h1>" | sudo tee /var/www/html/index.html
+                    Deploying the application....
                 '''
             }
         }
