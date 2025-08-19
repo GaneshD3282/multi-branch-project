@@ -4,25 +4,20 @@ pipeline {
     stages {
         stage('build') {
             steps {
-                sh '''
-                    Building the Appilcation....
-                '''
+                sh  "Building the Appilcation...."
+                
             }
         }
 
         stage('test') {
             steps {
-                sh '''
-                   testing the application....
-                '''
+                sh "testing the application...."
             }
         }
 
         stage('deploy') {
             steps {
-                sh '''
-                    Deploying the application....
-                '''
+                sh "Deploying the application...."
             }
         }
     }
